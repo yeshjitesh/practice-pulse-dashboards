@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           visitor_token: string
         }
+        ComputedFields: never
         Insert: {
           contact_submission_id?: string | null
           created_at?: string
@@ -49,6 +50,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -92,6 +94,7 @@ export type Database = {
           status: string
           timeline: string | null
         }
+        ComputedFields: never
         Insert: {
           clinical_system?: string | null
           contact_preference?: string | null
@@ -139,6 +142,7 @@ export type Database = {
           question: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -168,6 +172,7 @@ export type Database = {
           size: number
           storage_path: string | null
         }
+        ComputedFields: never
         Insert: {
           content_type?: string
           created_at?: string
@@ -207,6 +212,7 @@ export type Database = {
           provider_event_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           detail?: string | null
           id?: string
@@ -239,6 +245,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -273,6 +280,7 @@ export type Database = {
           thread_id: string
           to_addresses: string[]
         }
+        ComputedFields: never
         Insert: {
           bcc_addresses?: string[]
           cc_addresses?: string[]
@@ -335,6 +343,7 @@ export type Database = {
           webhook_id: string | null
           webhook_secret: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           signature?: Json | null
@@ -363,6 +372,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           html?: string
@@ -402,6 +412,7 @@ export type Database = {
           subject: string
           unread: boolean
         }
+        ComputedFields: never
         Insert: {
           binned_at?: string | null
           created_at?: string
@@ -473,6 +484,7 @@ export type Database = {
           role: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           author: string
           created_at?: string
@@ -499,6 +511,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
