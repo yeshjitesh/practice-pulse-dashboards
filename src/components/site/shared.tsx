@@ -62,27 +62,56 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <ChatWidget />
       <CookieBanner />
-      <footer className="bg-primary py-10 text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl 2xl:max-w-[90rem] flex-col items-center justify-between gap-6 px-6 lg:px-10 md:flex-row">
-          <Logo variant="white" />
-          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/80">
-            <Link to="/features" className="hover:text-primary-foreground">Features</Link>
-            <Link to="/demos" className="hover:text-primary-foreground">Demos</Link>
-            <Link to="/how-it-works" className="hover:text-primary-foreground">How it works</Link>
-            <Link to="/faq" className="hover:text-primary-foreground">FAQ</Link>
-            <Link to="/about" className="hover:text-primary-foreground">About</Link>
-            <Link to="/contact" className="hover:text-primary-foreground">Contact</Link>
-            <Link to="/privacy" className="hover:text-primary-foreground">Privacy</Link>
-            <Link to="/cookies" className="hover:text-primary-foreground">Cookies</Link>
-            <Link to="/gdpr" className="hover:text-primary-foreground">UK GDPR</Link>
-            <Link to="/terms" className="hover:text-primary-foreground">Terms</Link>
-            <Link to="/accessibility" className="hover:text-primary-foreground">Accessibility</Link>
-            <button type="button" onClick={openCookieSettings} className="hover:text-primary-foreground">Cookie settings</button>
-            <a href="https://www.linkedin.com/company/rotacare-uk/" target="_blank" rel="noopener noreferrer" aria-label="PracticeMD on LinkedIn" className="inline-flex items-center gap-1.5 hover:text-primary-foreground"><Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn</a>
-          </nav>
-          <div className="text-center text-sm text-primary-foreground/80 md:text-right"><p>© {new Date().getFullYear()} PracticeMD · practicemd.uk</p><p className="mt-1 text-xs text-primary-foreground/70">Formerly known as RotaCare UK (<a href="https://rotacare.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-foreground">rotacare.uk</a>)</p></div>
+      <footer className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[90rem] px-6 lg:px-10">
+          <div className="flex flex-col gap-6 border-b border-primary-foreground/15 py-10 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-foreground/70">Ready when you are</p>
+              <p className="mt-2 text-2xl font-semibold leading-snug md:text-3xl">Let's turn your practice reports into clear dashboards.</p>
+            </div>
+            <Link to="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary-foreground px-6 py-3 font-medium text-primary transition-colors hover:bg-primary-foreground/90">Book a friendly chat</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-10 py-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+            <div className="col-span-2 min-w-0 lg:col-span-1">
+              <Logo variant="white" />
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/75">Bespoke dashboards for UK GP practices, built from the reports you already export. No live clinical-system connection needed.</p>
+              <a href="https://www.linkedin.com/company/rotacare-uk/" target="_blank" rel="noopener noreferrer" aria-label="PracticeMD on LinkedIn" className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Linkedin className="h-4 w-4" aria-hidden="true" /></a>
+            </div>
+            <FooterCol title="Product">
+              <Link to="/features" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Features</Link>
+              <Link to="/demos" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Demos</Link>
+              <Link to="/how-it-works" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">How it works</Link>
+              <Link to="/faq" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">FAQ</Link>
+            </FooterCol>
+            <FooterCol title="Company">
+              <Link to="/about" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">About</Link>
+              <Link to="/contact" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Contact</Link>
+              <a href="mailto:hello@practicemd.uk" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">hello@practicemd.uk</a>
+            </FooterCol>
+            <FooterCol title="Legal">
+              <Link to="/privacy" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Privacy</Link>
+              <Link to="/terms" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Terms</Link>
+              <Link to="/gdpr" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">UK GDPR</Link>
+              <Link to="/cookies" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Cookies</Link>
+              <Link to="/accessibility" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Accessibility</Link>
+              <button type="button" onClick={openCookieSettings} className="text-left text-primary-foreground/75 transition-colors hover:text-primary-foreground">Cookie settings</button>
+            </FooterCol>
+          </div>
+          <div className="flex flex-col gap-2 border-t border-primary-foreground/15 py-6 text-xs text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
+            <p>© {new Date().getFullYear()} PracticeMD · practicemd.uk</p>
+            <p>Formerly known as RotaCare UK (<a href="https://rotacare.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-foreground">rotacare.uk</a>)</p>
+          </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-foreground">{title}</p>
+      <nav aria-label={title} className="mt-4 flex flex-col items-start gap-3 text-sm">{children}</nav>
     </div>
   );
 }
