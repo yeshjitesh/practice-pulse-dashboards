@@ -149,7 +149,7 @@ Teal #1c5d5f filled button in the header, 48px radius, white text, slightly more
 ### Section Eyebrow Label
 **Role:** Category and product labels above headings
 
-IBM Plex Mono 13–14px weight 500–600, uppercase, tracking 0.038���0.059em, color #283338 or #0e4749. Always paired with a small colored dot/icon prefix (teal, navy, or sage). Examples: '● recruit | PARTICIPANT-RECRUITMENT'.
+IBM Plex Mono 13–14px weight 500–600, uppercase, tracking 0.038–0.059em, color #283338 or #0e4749. Always paired with a small colored dot/icon prefix (teal, navy, or sage). Examples: '● recruit | PARTICIPANT-RECRUITMENT'.
 
 ### Feature Card (Two-Column)
 **Role:** Product capability showcase blocks
