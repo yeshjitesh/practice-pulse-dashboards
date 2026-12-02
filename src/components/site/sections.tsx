@@ -84,7 +84,7 @@ const features = [
   { tag: "Team", t: "Rotas & staffing", items: ["GP, nurse, HCA and reception cover by session", "Leave, sickness and locum usage", "Gaps flagged weeks ahead", "ARRS roles and hours across the PCN"] },
   { tag: "Team", t: "Tasks & workflow", items: ["Task and document backlogs by person", "Docman and lab results waiting", "Overdue tasks and handovers", "Admin workload balance"] },
   { tag: "Access", t: "Appointments & access", items: ["Capacity vs demand by day and clinician", "DNA rates and wasted minutes", "Same‑day, 2‑week and online consultation volumes", "GPAD data and access targets"] },
-  { tag: "Clinical", t: "Long���term conditions & recalls", items: ["Diabetes, asthma, COPD, hypertension registers", "Annual review and recall status", "Medication reviews due", "Learning disability and SMI health checks"] },
+  { tag: "Clinical", t: "Long‑term conditions & recalls", items: ["Diabetes, asthma, COPD, hypertension registers", "Annual review and recall status", "Medication reviews due", "Learning disability and SMI health checks"] },
   { tag: "Clinical", t: "Screening & immunisations", items: ["Childhood immunisation uptake", "Flu, COVID and shingles campaigns", "Cervical, bowel and breast screening rates", "Patients to invite this week"] },
   { tag: "Prescribing", t: "Prescribing & medicines", items: ["Spend vs budget and PrescQIPP indicators", "Antibiotic and high‑risk drug monitoring", "Repeat prescription turnaround", "Medicines optimisation savings"] },
   { tag: "Finance", t: "Practice finance", items: ["Global sum, PCN and ES income in one view", "Monthly income vs expenditure", "Staff costs as a share of income", "Cash‑flow forecast"] },
