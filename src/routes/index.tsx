@@ -16,11 +16,11 @@ export const Route = createFileRoute("/")({
   head: () => {
     return {
     meta: [
-      { title: "GP Practice Dashboards for QOF, CQC & PCNs | PracticeMD" },
-      { name: "description", content: "Turn EMIS Web and SystmOne report exports into clear GP practice dashboards for QOF, CQC, access and PCN IIF. No live NHS connection. Try the demos." },
+      { title: "PracticeMD | Practice Management Dashboards for GP Practices" },
+      { name: "description", content: "PracticeMD designs bespoke management dashboards for UK GP practices and PCNs, bringing QOF, CQC, access and finance reporting together in one clear view." },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { property: "og:title", content: "PracticeMD — Bespoke practice dashboards" },
-      { property: "og:description", content: "Clear GP practice dashboards built around your imported reports, not live NHS connections." },
+      { property: "og:title", content: "PracticeMD | Bespoke Dashboards for GP Practices and PCNs" },
+      { property: "og:description", content: "PracticeMD builds tailored management dashboards for UK GP practices and PCNs, giving practice teams one clear view of performance, compliance and finances." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_GB" },
       { property: "og:site_name", content: "PracticeMD" },
@@ -28,8 +28,8 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://practicemd.uk/og-image.jpg" },
       { property: "og:url", content: "https://practicemd.uk/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "PracticeMD — Bespoke practice dashboards" },
-      { name: "twitter:description", content: "Clear GP practice dashboards built around your imported reports, not live NHS connections." },
+      { name: "twitter:title", content: "PracticeMD | Bespoke Dashboards for GP Practices and PCNs" },
+      { name: "twitter:description", content: "PracticeMD builds tailored management dashboards for UK GP practices and PCNs, giving practice teams one clear view of performance, compliance and finances." },
     ],
     links: [{ rel: "canonical", href: "https://practicemd.uk/" }],
     scripts: [
