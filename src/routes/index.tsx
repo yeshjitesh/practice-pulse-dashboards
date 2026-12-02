@@ -80,7 +80,7 @@ function Index() {
           <div className="max-w-xl animate-fade-up md:max-w-[48%]">
             <Eyebrow>Made for UK primary care</Eyebrow>
             <h1 className="font-display text-4xl leading-tight text-primary md:text-5xl lg:text-6xl">PracticeMD<span className="mt-3 block text-3xl leading-tight md:text-4xl lg:text-5xl">Your reports.<br /><em>A clearer</em> picture.</span></h1>
-            <p className="mt-5 max-w-lg text-lg text-foreground">Your practice reports, turned into clear dashboards. No live NHS connection ��� built around the files you choose to provide.</p>
+            <p className="mt-5 max-w-lg text-lg text-foreground">Your practice reports, turned into clear dashboards. No live NHS connection — built around the files you choose to provide.</p>
             <p className="mt-3 hidden max-w-lg text-muted-foreground sm:block">Less time wrestling spreadsheets before partner meetings. More time understanding appointments, staffing, targets and income.</p>
             <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
               <Button asChild variant="brand" className="h-12 px-6"><Link to="/contact">Let’s talk about your practice <ArrowRight /></Link></Button>
