@@ -44,7 +44,7 @@ User Interviews is a sunlit research-platform language built on a warm off-white
 - **Sizes:** 30px, 44px, 50px, 64px
 - **Line height:** 1.16, 1.20, 1.32, 1.33
 - **Letter spacing:** normal
-- **Role:** Display and heading serif — a literary, slab-influenced serif that brings editorial credibility to section headlines. Used at 64px (display) and 44��50px (section headings) with generous line-height. The serif choice is the signature typographic decision: most SaaS products stay all-sans, but Mackinac makes the brand feel like a research publication, not a dashboard.
+- **Role:** Display and heading serif — a literary, slab-influenced serif that brings editorial credibility to section headlines. Used at 64px (display) and 44–50px (section headings) with generous line-height. The serif choice is the signature typographic decision: most SaaS products stay all-sans, but Mackinac makes the brand feel like a research publication, not a dashboard.
 
 ### P22 Mackinac Pro Italic — Italic accent headline — used for emphasis within serif headings; the bold italic weight creates editorial pull-quote energy · `--font-p22-mackinac-pro-italic`
 - **Substitute:** Source Serif 4 Italic Bold, Lora Bold Italic
