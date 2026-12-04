@@ -6,6 +6,7 @@ import { demos } from "@/lib/demo-data";
 import { Eyebrow } from "@/components/site/shared";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { NumberTicker } from "@/components/ui/number-ticker";
 
 const featured = ["appointments", "qof", "finance", "cqc"];
 
@@ -23,7 +24,8 @@ export function DemoPreview() {
           <Eyebrow dot="bg-rose">Try a demo</Eyebrow>
           <h2 className="font-display text-4xl text-primary md:text-5xl">See it before you commit</h2>
           <p className="mt-4 text-lg text-muted-foreground">A clearer view of your appointments, targets and income. Start with a sample, then imagine it shaped around your practice.</p>
-          <div role="group" aria-label="Featured demos" className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <p className="mt-8 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-muted-foreground">Viewing as: Practice Manager | GP Partner | PCN Lead</p>
+          <div role="group" aria-label="Featured demos" className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {list.map((x) => (
               <Button key={x.id} variant={x.id === id ? "brand" : "pill"} aria-pressed={x.id === id} aria-controls="featured-dashboard" onClick={() => { if (x.id === id) return; setId(x.id); setImported(null); window.__lovableEvents?.track?.("project.demo_opened", { demo: x.id, location: "home" }); }} className="h-auto min-h-11 whitespace-normal px-4 py-2 text-sm">
                 {({ appointments: "Appointments", qof: "QOF", finance: "Finance", cqc: "CQC" } as Record<string, string>)[x.id] ?? x.name}
@@ -48,7 +50,7 @@ export function DemoPreview() {
             {d.kpis.map(([l, v, s, c]) => (
               <div key={l} className={`rounded-xl p-4 ${c}`}>
                 <p className="font-mono text-[0.65rem] uppercase text-muted-foreground">{l}</p>
-                <p className="mt-1 font-display text-2xl text-primary">{v}</p>
+                <p className="mt-1 font-display text-2xl text-primary"><NumberTicker key={d.id + v} value={v} /></p>
                 <p className="mt-0.5 text-xs text-foreground/80">{s}</p>
               </div>
             ))}
@@ -57,8 +59,9 @@ export function DemoPreview() {
             <p className="text-sm font-semibold text-primary">{d.chartTitle}</p>
             <div className="mt-3 flex h-32 items-end gap-3">
               {d.bars.map(([l, v]) => (
-                <div key={l} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                  <div className="w-full rounded-t-md bg-accent/80 transition-all duration-500" style={{ height: `${(v / max) * 85}%` }} />
+                <div key={l} className="group relative flex h-full flex-1 flex-col items-center justify-end gap-1">
+                  <button type="button" aria-label={`${l}: ${v.toLocaleString("en-GB")}`} title={`${l}: ${v.toLocaleString("en-GB")}`} className="peer w-full rounded-t-md bg-accent/80 transition-[height,background-color] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none" style={{ height: `${(v / max) * 85}%` }} />
+                  <span role="tooltip" className="pointer-events-none absolute -top-1 rounded bg-primary px-1.5 py-0.5 text-[0.65rem] text-primary-foreground opacity-0 transition-opacity peer-hover:opacity-100 peer-focus:opacity-100">{v.toLocaleString("en-GB")}</span>
                   <span className="text-xs text-muted-foreground">{l}</span>
                 </div>
               ))}
