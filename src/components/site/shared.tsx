@@ -46,8 +46,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link to="/how-it-works" className={`hidden md:inline ${navLink}`} activeProps={navActive}>How it works</Link>
             <Link to="/faq" className={`hidden md:inline ${navLink}`} activeProps={navActive}>FAQ</Link>
             <Link to="/about" className={`hidden md:inline ${navLink}`} activeProps={navActive}>About</Link>
-            <Button asChild variant="brand" className="hidden sm:inline-flex"><Link to="/contact">Get in touch</Link></Button>
-            <Button variant="ghost" size="icon" className="md:hidden text-primary" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+            <Button asChild variant="brand" className="hidden min-h-11 sm:inline-flex"><Link to="/contact">Get in touch</Link></Button>
+            <Button variant="ghost" size="icon" className="h-11 w-11 md:hidden text-primary" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
           </nav>
         </div>
         {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid gap-1 border-t border-border bg-background px-6 py-4 md:hidden">
@@ -69,7 +69,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-foreground/70">Ready when you are</p>
               <p className="mt-2 text-2xl font-semibold leading-snug md:text-3xl">Let's turn your practice reports into clear dashboards.</p>
             </div>
-            <Link to="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary-foreground px-6 py-3 font-medium text-primary transition-colors hover:bg-primary-foreground/90">Book a friendly chat</Link>
+            <Button asChild variant="pill" className="min-h-12 shrink-0 border-primary-foreground/25 bg-primary-foreground px-6 text-primary hover:bg-primary-foreground/90"><Link to="/contact">Book a friendly chat</Link></Button>
           </div>
           <div className="grid grid-cols-2 gap-10 py-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
             <div className="col-span-2 min-w-0 lg:col-span-1">
@@ -94,7 +94,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Link to="/gdpr" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">UK GDPR</Link>
               <Link to="/cookies" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Cookies</Link>
               <Link to="/accessibility" className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">Accessibility</Link>
-              <button type="button" onClick={openCookieSettings} className="text-left text-primary-foreground/75 transition-colors hover:text-primary-foreground">Cookie settings</button>
+              <Button variant="link" onClick={openCookieSettings} className="h-auto justify-start p-0 font-normal text-primary-foreground/75 hover:text-primary-foreground">Cookie settings</Button>
             </FooterCol>
           </div>
           <div className="flex flex-col gap-2 border-t border-primary-foreground/15 py-6 text-xs text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
@@ -117,7 +117,6 @@ function FooterCol({ title, children }: { title: string; children: ReactNode }) 
 }
 
 const SITE = "https://practicemd.uk";
-const OG = `${SITE}/og-image.jpg`;
 export function pageHead(path: string, title: string, description: string) {
   const url = `${SITE}${path}`;
   return {
@@ -130,13 +129,9 @@ export function pageHead(path: string, title: string, description: string) {
       { property: "og:locale", content: "en_GB" },
       { property: "og:site_name", content: "PracticeMD" },
       { property: "og:url", content: url },
-      { property: "og:image", content: OG },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: OG },
     ],
     links: [{ rel: "canonical", href: url }],
   };

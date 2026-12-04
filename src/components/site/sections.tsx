@@ -3,6 +3,8 @@ import { z } from "zod";
 import { useServerFn } from "@tanstack/react-start";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Search, Mail } from "lucide-react";
 import { Eyebrow } from "@/components/site/shared";
 import contactDrawing from "@/assets/contact-drawing.jpg";
 import stepChat from "@/assets/step-chat-drawing.jpg";
@@ -101,20 +103,22 @@ type H = "h1" | "h2";
 export function FeaturesSection({ as: Tag = "h2" }: { as?: H }) {
   return (
       <section id="features" className="scroll-mt-24">
-        <div className="mx-auto max-w-7xl 2xl:max-w-[90rem] px-6 lg:px-10 py-24">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[90rem] px-6 lg:px-10 py-12 md:py-20">
           <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
             <div>
           <div data-reveal className="reveal"><Eyebrow>Features</Eyebrow></div>
-          <Tag data-reveal className="reveal font-display text-4xl text-primary md:text-5xl">Everything a UK practice runs on</Tag>
+          <Tag data-reveal className="reveal font-display text-4xl leading-tight text-primary md:text-5xl">Everything a UK practice runs on</Tag>
           <p data-reveal className="reveal mt-4 max-w-2xl text-lg text-muted-foreground">
             A starting point, not a one-size-fits-all package. Choose the numbers that matter to your team; we build around the reports and files you provide, without connecting to live NHS systems.
           </p>
+          {Tag === "h1" && <div className="mt-6 flex flex-wrap gap-3"><Button asChild variant="brand" className="min-h-12 px-6"><Link to="/demos">See the dashboards <ArrowRight /></Link></Button><Button asChild variant="pill" className="min-h-12 px-6"><Link to="/contact">Talk about your priorities</Link></Button></div>}
             </div>
-            <img data-reveal src={featuresDrawing} alt="Drawing of a laptop on a GP practice desk surrounded by dashboard cards: charts, a calendar, a staff rota and finances" width={1024} height={768} loading="lazy" className="reveal w-full rounded-xl border border-border" />
+            <img data-reveal src={featuresDrawing} alt="Drawing of a laptop on a GP practice desk surrounded by dashboard cards: charts, a calendar, a staff rota and finances" width={1024} height={768} loading={Tag === "h1" ? "eager" : "lazy"} className="reveal w-full rounded-lg" />
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          <div className="mt-10 flex flex-wrap items-center gap-3 border-y border-border py-5 text-sm text-primary"><Check className="h-4 w-4" /><span>Your reports</span><span aria-hidden className="text-muted-foreground">/</span><span>Your priorities</span><span aria-hidden className="text-muted-foreground">/</span><span>No live NHS connection</span></div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {features.map((f, i) => (
-              <article key={f.t} data-reveal className={`reveal rounded-xl border border-border p-7 ${cardFills[i % 3]}`} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+              <article key={f.t} data-reveal className={`reveal rounded-lg border border-border p-6 transition-colors hover:border-accent ${cardFills[i % 3]}`}>
                 <span className={`inline-block rounded-full px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.06em] ${tints[i % 4]}`}>{f.tag}</span>
                 <h3 className="mt-4 text-xl font-semibold text-primary">{f.t}</h3>
                 <ul className="mt-4 space-y-2 text-sm text-foreground/80">
@@ -135,16 +139,17 @@ export function FeaturesSection({ as: Tag = "h2" }: { as?: H }) {
 
 export function HowSection({ as: Tag = "h2" }: { as?: H }) {
   return (
-      <section id="how" className="scroll-mt-24 bg-blush">
-        <div className="mx-auto max-w-7xl 2xl:max-w-[90rem] px-6 lg:px-10 py-24">
+      <section id="how" className="scroll-mt-24 border-b border-border bg-blush">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[90rem] px-6 lg:px-10 py-12 md:py-20">
         <div data-reveal className="reveal"><Eyebrow dot="bg-rose">The process</Eyebrow></div>
-        <Tag data-reveal className="reveal font-display text-4xl text-primary md:text-5xl">From your reports to a clearer view</Tag>
+        <Tag data-reveal className="reveal max-w-3xl font-display text-4xl leading-tight text-primary md:text-5xl">From your reports to a clearer view</Tag>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">A friendly conversation, a plan that fits, and support along the way. No live clinical-system connection required.</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {Tag === "h1" && <Button asChild variant="brand" className="mt-6 min-h-12 px-6"><Link to="/contact">Start with a conversation <ArrowRight /></Link></Button>}
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
-            <div key={s.n} data-reveal className="reveal relative overflow-hidden rounded-xl border border-border bg-card" style={{ transitionDelay: `${i * 100}ms` }}>
+            <div key={s.n} data-reveal className="reveal relative overflow-hidden rounded-lg border border-border bg-card">
               {stepDrawings[i] && <img src={stepDrawings[i].src} alt={stepDrawings[i].alt} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full border-b border-border object-cover" />}
-              <div className="p-8">
+              <div className="p-6">
               <span className="font-mono text-sm font-semibold tracking-[0.06em] text-primary">STEP {s.n}</span>
               <h3 className="mt-3 text-xl font-semibold text-primary">{s.t}</h3>
               <p className="mt-2 text-muted-foreground">{s.d}</p>
@@ -160,24 +165,36 @@ export function HowSection({ as: Tag = "h2" }: { as?: H }) {
 export type Faq = { id: string; question: string; answer: string };
 export function FaqSection({ faqs, as: Tag = "h2" }: { faqs: Faq[]; as?: H }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const filtered = faqs.filter((f) => `${f.question} ${f.answer}`.toLowerCase().includes(search.toLowerCase().trim()));
   if (!faqs.length) return null;
   return (
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-6 py-24">
-          <img data-reveal src={faqDrawing} alt="Drawing of a nurse and a GP thinking, surrounded by question-mark speech bubbles" width={1280} height={640} loading="lazy" className="reveal mx-auto mb-10 w-full max-w-xl rounded-xl" />
-          <div data-reveal className="reveal text-center"><Eyebrow>FAQ</Eyebrow></div>
-          <Tag data-reveal className="reveal text-center font-display text-4xl text-primary md:text-5xl">Questions, answered</Tag>
-          <div className="mt-10 divide-y divide-border rounded-xl border border-border bg-card">
-            {faqs.map((f) => (
+        <section id="faq" className={`mx-auto scroll-mt-24 px-6 py-12 md:py-20 ${Tag === "h1" ? "max-w-7xl lg:px-10 2xl:max-w-[90rem]" : "max-w-3xl"}`}>
+          <div className={Tag === "h1" ? "grid items-start gap-10 lg:grid-cols-[0.7fr_1.3fr]" : ""}>
+          <div className={Tag === "h1" ? "lg:sticky lg:top-32" : "text-center"}>
+          <Eyebrow>FAQ</Eyebrow>
+          <Tag className="font-display text-4xl leading-tight text-primary md:text-5xl">Questions, answered</Tag>
+          {Tag === "h1" && <p className="mt-4 text-lg text-muted-foreground">A little clarity before we talk. About your reports, your dashboard and working with PracticeMD.</p>}
+          <img src={faqDrawing} alt="Drawing of a nurse and a GP thinking, surrounded by question-mark speech bubbles" width={1280} height={640} loading="lazy" className="mx-auto mt-6 w-full max-w-md rounded-lg" />
+          {Tag === "h1" && <Button asChild variant="pill" className="mt-6 min-h-12 px-6"><Link to="/contact">Ask us a question <ArrowRight /></Link></Button>}
+          </div>
+          <div className={Tag === "h1" ? "min-w-0" : "mt-8"}>
+          {Tag === "h1" && <label className="mb-5 flex items-center gap-3 rounded-lg border border-input bg-card px-4"><Search className="h-5 w-5 shrink-0 text-primary" /><span className="sr-only">Search questions</span><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search questions…" className="h-12 w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring" /></label>}
+          <div className="divide-y divide-border rounded-lg border border-border bg-card">
+            {filtered.map((f) => (
               <div key={f.id}>
-                <Button variant="ghost" onClick={() => setOpen(open === f.id ? null : f.id)} className="flex h-auto w-full items-center justify-between gap-4 whitespace-normal rounded-none px-6 py-5 text-left font-semibold text-primary hover:bg-secondary" aria-expanded={open === f.id}>
+                <Button variant="ghost" onClick={() => setOpen(open === f.id ? null : f.id)} className="flex h-auto min-h-14 w-full items-center justify-between gap-4 whitespace-normal rounded-none px-5 py-5 text-left font-semibold text-primary hover:bg-secondary" aria-expanded={open === f.id} aria-controls={`faq-answer-${f.id}`}>
                   {f.question}
-                  <span className={`text-2xl text-accent transition-transform ${open === f.id ? "rotate-45" : ""}`}>+</span>
+                  <span aria-hidden className={`shrink-0 text-2xl text-primary transition-transform motion-reduce:transition-none ${open === f.id ? "rotate-45" : ""}`}>+</span>
                 </Button>
-                <div className={`grid transition-all duration-300 ${open === f.id ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"}`}>
+                <div id={`faq-answer-${f.id}`} inert={open !== f.id} className={`grid transition-all duration-300 motion-reduce:transition-none ${open === f.id ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"}`}>
                   <p className="overflow-hidden px-6 text-muted-foreground">{f.answer}</p>
                 </div>
               </div>
             ))}
+          </div>
+          {filtered.length === 0 && <p role="status" className="py-8 text-muted-foreground">No matching questions. Try another word or <Link to="/contact" className="text-primary underline">ask our team</Link>.</p>}
+          </div>
           </div>
         </section>
   );
@@ -224,12 +241,13 @@ export function ContactSection({ as: Tag = "h2" }: { as?: H }) {
 
   return (
       <section id="contact" className="scroll-mt-20 bg-secondary">
-        <div className="mx-auto grid max-w-7xl 2xl:max-w-[90rem] gap-12 px-6 lg:px-10 py-24 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl 2xl:max-w-[90rem] gap-8 px-6 lg:px-10 py-12 md:py-20 md:gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <div data-reveal className="reveal md:sticky md:top-32 md:self-start">
             <Eyebrow>Contact</Eyebrow>
-            <Tag className="font-display text-4xl text-primary md:text-5xl">Let’s look at your reports together</Tag>
+            <Tag className="font-display text-4xl leading-tight text-primary md:text-5xl">Let’s look at your reports together</Tag>
             <p className="mt-4 text-lg text-muted-foreground">Tell us which routine search gives you the biggest headache. We can start with a low-pressure 15-minute chat about how a visual dashboard could help.</p>
             <p className="mt-4 text-sm text-muted-foreground">Just your name, email and a little about your needs are required. Everything else is optional. Please don’t include patient information or attach clinical reports.</p>
+            {Tag === "h1" && <a href="mailto:hello@practicemd.uk" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4"><Mail className="h-4 w-4" />hello@practicemd.uk</a>}
             <img src={contactDrawing} alt="Drawing of a friendly GP receptionist waving next to a calendar and checklist" width={1024} height={1024} loading="lazy" className="mt-10 hidden w-full max-w-sm rounded-xl border border-border md:block" />
           </div>
           {status === "done" ? (
@@ -238,7 +256,7 @@ export function ContactSection({ as: Tag = "h2" }: { as?: H }) {
               <p className="mt-2 text-muted-foreground">Your message has been received. We've emailed you a copy, and we'll be in touch within 1 working day.</p>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="space-y-6 rounded-xl border border-border bg-card p-6 md:p-8">
+            <form onSubmit={onSubmit} className="space-y-8 rounded-lg border border-border bg-card p-5 md:p-8 [&_fieldset+fieldset]:border-t [&_fieldset+fieldset]:border-border [&_fieldset+fieldset]:pt-6">
               <fieldset className="space-y-4">
                 <legend className={legend}>About you</legend>
                 <div className="grid gap-4 sm:grid-cols-2">

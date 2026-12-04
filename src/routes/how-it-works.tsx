@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, pageHead, breadcrumb } from "@/components/site/shared";
 import { ImportSteps } from "@/components/site/ImportSteps";
 import { HowSection } from "@/components/site/sections";
+import { CtaBand } from "@/components/site/DemoPreview";
 
 export const Route = createFileRoute("/how-it-works")({
   staticData: { sitemap: true },
@@ -10,5 +11,5 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 function HowItWorksPage() {
-  return <SiteShell><HowSection as="h1" /><ImportSteps /></SiteShell>;
+  return <SiteShell><HowSection as="h1" /><ImportSteps /><CtaBand /></SiteShell>;
 }

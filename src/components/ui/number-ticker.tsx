@@ -7,7 +7,7 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3); // ease-out-cubic, ~cubic-be
 function format(target: string, p: number) {
   return target.replace(NUM, (m) => {
     const n = Number(m.replace(/,/g, ""));
-    const dp = m.includes(".") ? m.split(".")[1]!.length : 0;
+    const dp = m.includes(".") ? (m.split(".")[1]?.length ?? 0) : 0;
     const v = n * p;
     const s = dp ? v.toFixed(dp) : Math.round(v).toString();
     return m.includes(",") ? Number(s).toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : s;
@@ -18,8 +18,10 @@ export function NumberTicker({ value, duration = 900, className }: { value: stri
   const [text, setText] = useState(value);
   const raf = useRef(0);
   useEffect(() => {
-    if (!NUM.test(value) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setText(value); return; }
     NUM.lastIndex = 0;
+    const numeric = NUM.test(value);
+    NUM.lastIndex = 0;
+    if (!numeric || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setText(value); return; }
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);

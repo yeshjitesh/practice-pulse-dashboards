@@ -28,3 +28,5 @@
 - Mail threads link to contact enquiries via mail_threads.enquiry_id (auto-linked by matching email on send/receive); sending a linked email marks a "new" enquiry as replied.
 - All outgoing email HTML goes through brandEmail() in src/lib/email-brand.ts (logo PNG asset, inline styles, 600px card); sendMail wraps unbranded bodies at send time — one brand layout for every email.
 - Contact form saves via the submitEnquiry server function (not a browser insert) so the confirmation email can be sent; sendEnquiryConfirmation never throws and uses a Resend idempotency key per enquiry — the enquiry always saves and is confirmed once.
+- Legal-page contents links derive from the rendered policy sections in LegalPage, without rewriting policy text — navigation and headings remain aligned as policies change.
+- Shared marketing sections use the heading-level prop to distinguish full-page layouts from homepage previews — page-specific controls do not expand the curated homepage.

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, pageHead, breadcrumb } from "@/components/site/shared";
 import { FeaturesSection } from "@/components/site/sections";
+import { CtaBand } from "@/components/site/DemoPreview";
 
 export const Route = createFileRoute("/features")({
   staticData: { sitemap: true },
@@ -9,5 +10,5 @@ export const Route = createFileRoute("/features")({
 });
 
 function FeaturesPage() {
-  return <SiteShell><FeaturesSection as="h1" /></SiteShell>;
+  return <SiteShell><FeaturesSection as="h1" /><CtaBand /></SiteShell>;
 }
