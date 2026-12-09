@@ -75,23 +75,22 @@ function Index() {
   const { data } = useSuspenseQuery(contentQuery);
   return (
     <SiteShell>
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 py-10 md:py-16 lg:px-10 2xl:max-w-[90rem]">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
-            <div className="max-w-xl animate-fade-up">
-              <Eyebrow>Made for UK primary care</Eyebrow>
-              <h1 className="font-display text-4xl leading-tight text-primary md:text-5xl lg:text-6xl">PracticeMD<span className="mt-3 block text-3xl leading-tight md:text-4xl lg:text-5xl">Your reports.<br /><em>A clearer</em> picture.</span></h1>
-              <p className="mt-5 max-w-lg text-lg text-foreground">Your practice reports, turned into clear dashboards. No live NHS connection — built around the files you choose to provide.</p>
-              <p className="mt-3 hidden max-w-lg text-muted-foreground sm:block">Less time wrestling spreadsheets before partner meetings. More time understanding appointments, staffing, targets and income.</p>
-              <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-                <Button asChild variant="brand" className="h-12 px-6"><Link to="/contact">Let’s talk about your practice <ArrowRight /></Link></Button>
-                <Button asChild variant="pill" className="h-12 px-6"><Link to="/demos">Explore the demos</Link></Button>
-              </div>
-              <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Check className="h-4 w-4 shrink-0 text-primary" />No obligation. Start with a conversation.</p>
+      <section className="relative isolate overflow-hidden border-b border-border">
+        <img src={homeDrawing} alt="A practice manager and GP reviewing a dashboard together" width={1920} height={1024} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center md:object-right" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/90 md:bg-background/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-background lg:via-background/95 lg:to-background/10" />
+        <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-10 md:py-16 lg:px-10 2xl:max-w-[90rem]">
+          <div className="max-w-xl animate-fade-up md:max-w-[48%]">
+            <Eyebrow>Made for UK primary care</Eyebrow>
+            <h1 className="font-display text-4xl leading-tight text-primary md:text-5xl lg:text-6xl">PracticeMD<span className="mt-3 block text-3xl leading-tight md:text-4xl lg:text-5xl">Your reports.<br /><em>A clearer</em> picture.</span></h1>
+            <p className="mt-5 max-w-lg text-lg text-foreground">Your practice reports, turned into clear dashboards. No live NHS connection — built around the files you choose to provide.</p>
+            <p className="mt-3 hidden max-w-lg text-muted-foreground sm:block">Less time wrestling spreadsheets before partner meetings. More time understanding appointments, staffing, targets and income.</p>
+            <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
+              <Button asChild variant="brand" className="h-12 px-6"><Link to="/contact">Let’s talk about your practice <ArrowRight /></Link></Button>
+              <Button asChild variant="pill" className="h-12 px-6"><Link to="/demos">Explore the demos</Link></Button>
             </div>
-            <img src={homeDrawing} alt="A practice manager and GP reviewing a dashboard together" width={1920} height={1024} fetchPriority="high" className="aspect-[16/9] w-full rounded-2xl border border-border object-cover object-center sm:aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[30rem] lg:object-[62%_center]" />
-            <div className="min-w-0 animate-fade-up"><HeroTransform /></div>
+            <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Check className="h-4 w-4 shrink-0 text-primary" />No obligation. Start with a conversation.</p>
           </div>
+          <div className="mt-10 max-w-xl animate-fade-up md:max-w-[48%]"><HeroTransform /></div>
         </div>
       </section>
 
