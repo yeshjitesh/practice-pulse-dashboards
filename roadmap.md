@@ -16,3 +16,9 @@
 - [x] Keep the curated homepage preview consistent with the full Demos page
 - [x] Verify every demo and its controls on desktop and phone
 - [x] Confirm notify.clausecare.com email infrastructure is active
+
+## Responsive layout correction
+- [x] Confirm notify.clausecare.com email infrastructure is active
+- [x] Separate homepage artwork from copy on phone, tablet and desktop
+- [x] Simplify tablet navigation and widen the demo workspace
+- [x] Retest all public pages on phone and tablet, then fix any remaining overflow

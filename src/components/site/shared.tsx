@@ -40,17 +40,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl 2xl:max-w-[90rem] items-center justify-between px-6 lg:px-10 py-4">
           <Link to="/" aria-label="PracticeMD home"><Logo subtitle /></Link>
-          <nav aria-label="Main navigation" className="flex items-center gap-3 md:gap-6 text-sm">
-            <Link to="/features" className={`hidden md:inline ${navLink}`} activeProps={navActive}>Features</Link>
-            <Link to="/demos" className={`hidden md:inline ${navLink}`} activeProps={navActive}>Demos</Link>
-            <Link to="/how-it-works" className={`hidden md:inline ${navLink}`} activeProps={navActive}>How it works</Link>
-            <Link to="/faq" className={`hidden md:inline ${navLink}`} activeProps={navActive}>FAQ</Link>
-            <Link to="/about" className={`hidden md:inline ${navLink}`} activeProps={navActive}>About</Link>
+          <nav aria-label="Main navigation" className="flex items-center gap-3 lg:gap-6 text-sm">
+            <Link to="/features" className={`hidden lg:inline ${navLink}`} activeProps={navActive}>Features</Link>
+            <Link to="/demos" className={`hidden lg:inline ${navLink}`} activeProps={navActive}>Demos</Link>
+            <Link to="/how-it-works" className={`hidden lg:inline ${navLink}`} activeProps={navActive}>How it works</Link>
+            <Link to="/faq" className={`hidden lg:inline ${navLink}`} activeProps={navActive}>FAQ</Link>
+            <Link to="/about" className={`hidden lg:inline ${navLink}`} activeProps={navActive}>About</Link>
             <Button asChild variant="brand" className="hidden min-h-11 sm:inline-flex"><Link to="/contact">Get in touch</Link></Button>
-            <Button variant="ghost" size="icon" className="h-11 w-11 md:hidden text-primary" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+            <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden text-primary" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
           </nav>
         </div>
-        {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid gap-1 border-t border-border bg-background px-6 py-4 md:hidden">
+        {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid gap-1 border-t border-border bg-background px-6 py-4 lg:hidden">
           <Link to="/features" onClick={() => setMenuOpen(false)} className="py-3 text-primary">Features</Link>
           <Link to="/demos" onClick={() => setMenuOpen(false)} className="py-3 text-primary">Demos</Link>
           <Link to="/how-it-works" onClick={() => setMenuOpen(false)} className="py-3 text-primary">How it works</Link>

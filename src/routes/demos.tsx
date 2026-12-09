@@ -63,15 +63,15 @@ function DemosPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-12 md:py-16 lg:px-10 2xl:max-w-[90rem]">
         <p className="mb-3 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.06em] text-muted-foreground">Viewing as: Practice Manager · GP Partner · PCN Lead</p>
-        <label className="block md:hidden">
+        <label className="block lg:hidden">
           <span className="font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">Choose a dashboard</span>
           <select value={active} onChange={(event) => pick(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-input bg-card px-4 py-3 font-medium text-primary outline-hidden focus:border-accent">
             {demoGroups.map((group) => <optgroup key={group.label} label={group.label}>{group.ids.map((id) => { const item = demos.find((entry) => entry.id === id); return item ? <option key={item.id} value={item.id}>{item.name}</option> : null; })}</optgroup>)}
           </select>
         </label>
 
-        <div className="mt-6 grid gap-7 md:mt-0 md:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)]">
-          <aside className="hidden min-w-0 md:block">
+        <div className="mt-6 grid gap-7 lg:mt-0 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)]">
+          <aside className="hidden min-w-0 lg:block">
             <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
               <p className="px-3 pb-3 pt-1 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-muted-foreground">Dashboard library</p>
               <div role="tablist" aria-orientation="vertical" aria-label="Demo dashboards" className="space-y-5">
