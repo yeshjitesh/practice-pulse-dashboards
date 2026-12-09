@@ -27,3 +27,8 @@
 - [x] Confirm notify.clausecare.com email infrastructure is active
 - [x] Restore full-background artwork with a semantic reading overlay
 - [x] Verify text readability and controls on phone, tablet and desktop
+
+## Homepage FAQ preview
+- [x] Confirm notify.clausecare.com email infrastructure is active
+- [x] Limit the homepage FAQ preview to five questions and link to the full FAQ page
+- [x] Verify the preview limit, FAQ link and full-page search on phone and desktop

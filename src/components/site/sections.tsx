@@ -12,6 +12,7 @@ import stepBuild from "@/assets/step-build-drawing.jpg";
 import stepGrow from "@/assets/step-grow-drawing.jpg";
 import faqDrawing from "@/assets/faq-drawing.jpg";
 import featuresDrawing from "@/assets/features-drawing.jpg";
+import { selectFaqPreview } from "@/lib/faq-preview";
 
 const stepDrawings = [
   { src: stepChat, alt: "Drawing of a practice manager and a GP talking over a notebook" },
@@ -167,6 +168,7 @@ export function FaqSection({ faqs, as: Tag = "h2" }: { faqs: Faq[]; as?: H }) {
   const [open, setOpen] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const filtered = faqs.filter((f) => `${f.question} ${f.answer}`.toLowerCase().includes(search.toLowerCase().trim()));
+  const visibleFaqs = Tag === "h1" ? filtered : selectFaqPreview(filtered);
   if (!faqs.length) return null;
   return (
         <section id="faq" className={`mx-auto scroll-mt-24 px-6 py-12 md:py-20 ${Tag === "h1" ? "max-w-7xl lg:px-10 2xl:max-w-[90rem]" : "max-w-3xl"}`}>
@@ -181,7 +183,7 @@ export function FaqSection({ faqs, as: Tag = "h2" }: { faqs: Faq[]; as?: H }) {
           <div className={Tag === "h1" ? "min-w-0" : "mt-8"}>
           {Tag === "h1" && <label className="mb-5 flex items-center gap-3 rounded-lg border border-input bg-card px-4"><Search className="h-5 w-5 shrink-0 text-primary" /><span className="sr-only">Search questions</span><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search questions…" className="h-12 w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring" /></label>}
           <div className="divide-y divide-border rounded-lg border border-border bg-card">
-            {filtered.map((f) => (
+            {visibleFaqs.map((f) => (
               <div key={f.id}>
                 <Button variant="ghost" onClick={() => setOpen(open === f.id ? null : f.id)} className="flex h-auto min-h-14 w-full items-center justify-between gap-4 whitespace-normal rounded-none px-5 py-5 text-left font-semibold text-primary hover:bg-secondary" aria-expanded={open === f.id} aria-controls={`faq-answer-${f.id}`}>
                   {f.question}
@@ -194,6 +196,7 @@ export function FaqSection({ faqs, as: Tag = "h2" }: { faqs: Faq[]; as?: H }) {
             ))}
           </div>
           {filtered.length === 0 && <p role="status" className="py-8 text-muted-foreground">No matching questions. Try another word or <Link to="/contact" className="text-primary underline">ask our team</Link>.</p>}
+          {Tag !== "h1" && faqs.length > visibleFaqs.length && <div className="mt-6 text-center"><Button asChild variant="pill" className="min-h-12 px-6"><Link to="/faq">See all FAQs <ArrowRight /></Link></Button></div>}
           </div>
           </div>
         </section>
