@@ -60,3 +60,15 @@ describe("send later and snooze", () => {
     expect(textToHtml("Yesh\n<b>PracticeMD</b>")).toBe("Yesh<br>&lt;b&gt;PracticeMD&lt;/b&gt;");
   });
 });
+
+import { attachmentType } from "./mail-utils";
+describe("attachment file types", () => {
+  it("allows documents and images, typed from the file name", () => {
+    expect(attachmentType("Report.PDF")).toBe("application/pdf");
+    expect(attachmentType("figures.csv")).toBe("text/csv");
+    expect(attachmentType("photo.jpeg")).toBe("image/jpeg");
+  });
+  it("refuses programs, scripts, web pages and files with no extension", () => {
+    for (const name of ["setup.exe", "page.html", "logo.svg", "run.js", "archive.zip", "invoice.pdf.exe", "README", "constructor"]) expect(attachmentType(name)).toBeNull();
+  });
+});

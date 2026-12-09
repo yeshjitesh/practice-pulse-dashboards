@@ -225,7 +225,7 @@ export async function autoLinkEnquiry(sb: Sb, threadId: string, addresses: strin
   if (match) await sb.from("mail_threads").update({ enquiry_id: match.id }).eq("id", threadId);
 }
 
-/** Email a branded confirmation to the person behind an enquiry, once. It lands in Mail (Inbox, unread) linked to the enquiry, so replies thread there. Never throws. */
+/** Email a branded confirmation to the person behind an enquiry, once. The copy is filed under Sent (read) and linked to the enquiry, so a public form submission never adds to the Inbox or its unread count; a reply still threads there and moves it to the Inbox. Never throws. */
 export async function sendEnquiryConfirmation(enquiryId: string) {
   try {
     const sb = await db();
@@ -243,7 +243,7 @@ export async function sendEnquiryConfirmation(enquiryId: string) {
     const { data: dup } = await sb.from("mail_messages").select("id").eq("provider_id", sent.id).maybeSingle();
     if (dup) return;
     const { data: t } = await sb.from("mail_threads").insert({
-      subject: c.subject, normalized_subject: normalizeSubject(c.subject), folder: "inbox", unread: true, enquiry_id: enquiryId,
+      subject: c.subject, normalized_subject: normalizeSubject(c.subject), folder: "sent", unread: false, enquiry_id: enquiryId,
     }).select("id").single();
     if (!t) return;
     const { data: msg } = await sb.from("mail_messages").insert({

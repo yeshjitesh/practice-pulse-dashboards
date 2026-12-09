@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { MAX_ATTACHMENT_BYTES, MAX_RECIPIENTS, MAX_TOTAL_ATTACHMENT_BYTES, isEmail, normalizeSubject, scheduleProblem, snoozeProblem } from "./mail-utils";
+import { MAX_ATTACHMENT_BYTES, MAX_RECIPIENTS, MAX_TOTAL_ATTACHMENT_BYTES, attachmentType, isEmail, normalizeSubject, scheduleProblem, snoozeProblem } from "./mail-utils";
 
 
 const SYSTEM_VIEWS = ["inbox", "starred", "snoozed", "followup", "scheduled", "sent", "drafts", "archive", "spam", "bin", "folder"] as const;
@@ -330,7 +330,8 @@ const sendSchema = draftSchema.extend({
   followUpDays: z.number().int().min(1).max(60).optional(),
   scheduledAt: z.string().datetime({ offset: true }).optional(),
   enquiryId: z.string().uuid().optional(),
-}).refine((d) => !d.scheduledAt || !scheduleProblem(new Date(d.scheduledAt)), { message: "Choose a send time between one minute and 30 days from now." })
+}).refine((d) => d.attachments.every((a) => attachmentType(a.filename)), { message: "That file type can't be attached. Use a PDF, Office document, CSV, text file or image." })
+  .refine((d) => !d.scheduledAt || !scheduleProblem(new Date(d.scheduledAt)), { message: "Choose a send time between one minute and 30 days from now." })
   .refine((d) => d.to.length > 0, { message: "Add at least one recipient." })
   .refine((d) => d.to.length + d.cc.length + d.bcc.length <= MAX_RECIPIENTS, { message: `Send to at most ${MAX_RECIPIENTS} people at once.` });
 
@@ -341,7 +342,8 @@ export const sendMail = createServerFn({ method: "POST" })
     await m.requireAdmin();
     const sb = await m.db();
     const { htmlToText } = await import("./mail-utils");
-    const files = data.attachments.map((a) => ({ ...a, bytes: Buffer.from(a.base64, "base64") }));
+    // The stored and served type comes from the allowed file extension, never from what the browser claimed.
+    const files = data.attachments.map((a) => ({ ...a, contentType: attachmentType(a.filename) ?? "application/octet-stream", bytes: Buffer.from(a.base64, "base64") }));
     if (files.some((f) => f.bytes.length > MAX_ATTACHMENT_BYTES)) throw new Error("Each attachment must be 10 MB or smaller.");
     if (files.reduce((n, f) => n + f.bytes.length, 0) > MAX_TOTAL_ATTACHMENT_BYTES) throw new Error("Attachments must total 20 MB or less.");
 
@@ -403,8 +405,8 @@ export const sendMail = createServerFn({ method: "POST" })
     await sb.from("mail_events").insert({ message_id: msg.id, type: data.scheduledAt ? "scheduled" : "sent", provider_event_id: null });
     for (const f of files) {
       const path = `${threadId}/${msg.id}/${crypto.randomUUID()}-${f.filename.replace(/[^\w.\-]+/g, "_")}`;
-      const up = await sb.storage.from("mail-attachments").upload(path, f.bytes, { contentType: f.contentType || "application/octet-stream" });
-      await sb.from("mail_attachments").insert({ message_id: msg.id, filename: f.filename, content_type: f.contentType || "application/octet-stream", size: f.bytes.length, storage_path: up.error ? null : path });
+      const up = await sb.storage.from("mail-attachments").upload(path, f.bytes, { contentType: f.contentType });
+      await sb.from("mail_attachments").insert({ message_id: msg.id, filename: f.filename, content_type: f.contentType, size: f.bytes.length, storage_path: up.error ? null : path });
     }
     const { data: thread } = await sb.from("mail_threads").select("folder").eq("id", threadId).single();
     await sb.from("mail_threads").update({
@@ -428,28 +430,6 @@ function safeDetail(body: string) {
     return "";
   }
 }
-
-export const getMailAttachmentUrl = createServerFn({ method: "POST" })
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
-  .handler(async ({ data }) => {
-    const m = await import("./mail.server");
-    await m.requireAdmin();
-    const sb = await m.db();
-    const { data: att } = await sb.from("mail_attachments").select("storage_path, provider_attachment_id, mail_messages(provider_id)").eq("id", data.id).maybeSingle();
-    if (!att) return { url: null };
-    if (att.storage_path) {
-      const { data: signed } = await sb.storage.from("mail-attachments").createSignedUrl(att.storage_path, 300);
-      return { url: signed?.signedUrl ?? null };
-    }
-    const emailId = att.mail_messages?.provider_id;
-    if (!emailId || !att.provider_attachment_id) return { url: null };
-    try {
-      const res = await m.resend<{ download_url?: string }>(`/emails/receiving/${encodeURIComponent(emailId)}/attachments/${encodeURIComponent(att.provider_attachment_id)}`);
-      return { url: res.download_url ?? null };
-    } catch {
-      return { url: null };
-    }
-  });
 
 /** Cancel a scheduled email; it becomes a draft again so it can be edited or sent now. */
 export const cancelScheduledMail = createServerFn({ method: "POST" })

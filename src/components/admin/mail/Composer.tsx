@@ -5,7 +5,7 @@ import { Bold, Italic, Underline, List, ListOrdered, Link2, Paperclip, X, Minus,
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { saveMailDraft, discardMailDraft, sendMail } from "@/lib/mail.functions";
-import { MAX_ATTACHMENT_BYTES, isEmail, scheduleProblem, splitRecipients } from "@/lib/mail-utils";
+import { ATTACHMENT_ACCEPT, MAX_ATTACHMENT_BYTES, attachmentType, isEmail, scheduleProblem, splitRecipients } from "@/lib/mail-utils";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -50,7 +50,13 @@ export function Composer({ init, fromAddress, onClose, onSent }: { init: Compose
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (editor.current) editor.current.innerHTML = init.html;
+    // Saved drafts, quoted emails and templates are untrusted HTML: clean them before the browser parses them.
+    let cancelled = false;
+    void import("dompurify").then(({ default: DOMPurify }) => {
+      if (cancelled || !editor.current) return;
+      editor.current.innerHTML = DOMPurify.sanitize(init.html, { FORBID_TAGS: ["style", "form", "input", "button", "textarea", "select", "iframe", "object", "embed"] });
+    });
+    return () => { cancelled = true; };
     // Only seed once per compose session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [init.key]);
@@ -91,6 +97,7 @@ export function Composer({ init, fromAddress, onClose, onSent }: { init: Compose
     if (!list) return;
     const next: FileItem[] = [];
     for (const file of Array.from(list)) {
+      if (!attachmentType(file.name)) { toast.error(`${file.name} can't be attached. Use a PDF, Office document, CSV, text file or image.`); continue; }
       if (file.size > MAX_ATTACHMENT_BYTES) { toast.error(`${file.name} is larger than 10 MB.`); continue; }
       next.push({ id: `${file.name}-${file.size}-${Math.random()}`, file });
     }
@@ -224,7 +231,7 @@ export function Composer({ init, fromAddress, onClose, onSent }: { init: Compose
                 <Clock className="size-4" />
               </TimeMenu>
             </div>
-            <input ref={fileInput} type="file" multiple className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} aria-label="Attach files" />
+            <input ref={fileInput} type="file" multiple accept={ATTACHMENT_ACCEPT} className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} aria-label="Attach files" />
             <button type="button" onClick={() => fileInput.current?.click()} className="rounded-full p-2 text-muted-foreground hover:bg-secondary hover:text-foreground" aria-label="Attach files"><Paperclip className="size-4" /></button>
             <select value={followUp} onChange={(e) => setFollowUp(e.target.value)} aria-label="Follow-up reminder"
               className="min-w-0 rounded-full border border-input bg-background px-3 py-1.5 text-xs">

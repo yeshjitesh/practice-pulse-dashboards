@@ -19,3 +19,13 @@ describe("admin email code", () => {
   it("locks after too many attempts", () => expect(checkOtp({ ...pending, otpAttempts: OTP_MAX_ATTEMPTS }, "123456", s, now)).toBe("locked"));
   it("needs a code to have been sent", () => expect(checkOtp({}, "123456", s, now)).toBe("none"));
 });
+
+import { codeFingerprint, gateOpen } from "./admin-gate.server";
+describe("admin session after the access code changes", () => {
+  const secret = "secret";
+  const session = { unlocked: true, codeFp: codeFingerprint("old-code", secret) };
+  it("stays open while the access code is unchanged", () => expect(gateOpen(session, "old-code", secret)).toBe(true));
+  it("closes as soon as the access code changes", () => expect(gateOpen(session, "new-code", secret)).toBe(false));
+  it("closes a session opened before codes were tracked", () => expect(gateOpen({ unlocked: true }, "old-code", secret)).toBe(false));
+  it("stays closed until the emailed code is confirmed", () => expect(gateOpen({ unlocked: false, codeFp: session.codeFp }, "old-code", secret)).toBe(false));
+});

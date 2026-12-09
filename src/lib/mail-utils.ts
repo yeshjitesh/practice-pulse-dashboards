@@ -5,6 +5,35 @@ export const MAX_TOTAL_ATTACHMENT_BYTES = 20 * 1024 * 1024;
 export const MAX_RECIPIENTS = 20;
 export const BIN_RETENTION_DAYS = 30;
 
+/** The only file types that may be attached to outgoing email, with the type each is stored and served as. */
+export const ATTACHMENT_TYPES: Record<string, string> = {
+  pdf: "application/pdf",
+  doc: "application/msword",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xls: "application/vnd.ms-excel",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ppt: "application/vnd.ms-powerpoint",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  odt: "application/vnd.oasis.opendocument.text",
+  ods: "application/vnd.oasis.opendocument.spreadsheet",
+  rtf: "application/rtf",
+  csv: "text/csv",
+  txt: "text/plain",
+  ics: "text/calendar",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+};
+export const ATTACHMENT_ACCEPT = Object.keys(ATTACHMENT_TYPES).map((e) => `.${e}`).join(",");
+
+/** Content type for an allowed attachment, from its file name alone (the browser's claimed type is never trusted); null when the file type isn't allowed. */
+export function attachmentType(filename: string): string | null {
+  const ext = /\.([a-z0-9]+)$/i.exec(filename.trim())?.[1]?.toLowerCase();
+  return (ext && Object.hasOwn(ATTACHMENT_TYPES, ext) ? ATTACHMENT_TYPES[ext] : undefined) ?? null;
+}
+
 const PREFIX = /^\s*(re|fw|fwd|aw|sv)\s*(\[\d+\])?\s*:\s*/i;
 
 /** Subject without Re:/Fwd: prefixes, lower-cased, for thread matching. */

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { connectMailReceiving, getMailAttachmentUrl } from "@/lib/mail.functions";
+import { connectMailReceiving } from "@/lib/mail.functions";
 import { escapeHtml, forwardSubject, replySubject, snoozeProblem } from "@/lib/mail-utils";
 import {
   useMailbox, useThread, useMailSetup, useMailActions, useMailSettingsActions, timeLabel, whenLabel, formatBytes,
@@ -629,7 +629,6 @@ function Reader({ detail, folders, fromAddress, onBack, onAction, onMove, onDele
 }
 
 function MessageCard({ m, fromAddress, open, onToggle, onReply }: { m: MailMessage; fromAddress: string; open: boolean; onToggle: () => void; onReply: (mode: "reply" | "all" | "forward") => void }) {
-  const getUrl = useServerFn(getMailAttachmentUrl);
   const [showTimeline, setShowTimeline] = useState(false);
   const out = m.direction === "out";
   const name = out ? "You" : m.from_name || m.from_address;
@@ -663,7 +662,7 @@ function MessageCard({ m, fromAddress, open, onToggle, onReply }: { m: MailMessa
               {m.mail_attachments.map((a) => (
                 <li key={a.id}>
                   <button type="button" className="flex max-w-64 items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs hover:border-accent"
-                    onClick={async () => { const r = await getUrl({ data: { id: a.id } }); if (r.url) window.open(r.url, "_blank", "noopener"); else toast.error("This attachment isn't available."); }}>
+                    onClick={() => { window.open(`/api/mail-attachment/${a.id}`, "_blank", "noopener"); }}>
                     <Paperclip className="size-3.5 shrink-0" /><span className="truncate">{a.filename}</span><span className="shrink-0 text-muted-foreground">{formatBytes(a.size)}</span>
                   </button>
                 </li>

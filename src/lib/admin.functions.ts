@@ -11,7 +11,7 @@ export const unlockAdmin = createServerFn({ method: "POST" })
     const session = await g.adminSession();
     if (!g.passwordMatches(data.code, expected)) return { ok: false as const };
     const otp = g.newOtp();
-    await session.update({ unlocked: false, otpHash: g.hashOtp(otp, secret), otpExpires: Date.now() + g.OTP_TTL_MS, otpAttempts: 0 });
+    await session.update({ unlocked: false, codeFp: g.codeFingerprint(expected, secret), otpHash: g.hashOtp(otp, secret), otpExpires: Date.now() + g.OTP_TTL_MS, otpAttempts: 0 });
     const { resend, MAIL_FROM_ADDRESS, MAIL_FROM_NAME } = await import("./mail.server");
     const { brandEmail } = await import("./email-brand");
     try {
@@ -36,6 +36,9 @@ export const verifyAdminOtp = createServerFn({ method: "POST" })
     const secret = process.env["SESSION_SECRET"];
     if (!secret) throw new Error("Admin access is not configured.");
     const session = await g.adminSession();
+    const expected = process.env["SITE_PASSWORD"];
+    // The emailed code only counts for the access code that is still configured.
+    if (!expected || session.data.codeFp !== g.codeFingerprint(expected, secret)) { await session.clear(); return { ok: false as const, reason: "none" as const }; }
     const result = g.checkOtp(session.data, data.code, secret, Date.now());
     if (result === "ok") { await session.update({ unlocked: true, otpHash: undefined, otpExpires: undefined, otpAttempts: undefined }); return { ok: true as const }; }
     if (result === "wrong") await session.update({ otpAttempts: (session.data.otpAttempts ?? 0) + 1 });
