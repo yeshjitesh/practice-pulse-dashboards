@@ -9,3 +9,10 @@
 - [x] Refresh legal-page reading layouts without rewriting policies
 - [x] Confirm notify.clausecare.com email infrastructure is active
 - [x] Verify desktop, tablet and phone layouts and existing interactions
+
+## Demo dashboard refresh
+- [x] Adapt useful layout and chart ideas from the reference dashboard without its branding, content or assets
+- [x] Build one polished, interactive dashboard experience for all 15 synthetic PracticeMD demos
+- [x] Keep the curated homepage preview consistent with the full Demos page
+- [x] Verify every demo and its controls on desktop and phone
+- [x] Confirm notify.clausecare.com email infrastructure is active
