@@ -3,7 +3,7 @@ import wembleyParkLogo from "@/assets/wembley-park-logo.png.asset.json";
 
 export function TrustedByStrip() {
   return (
-    <section aria-label="Trusted by" className="mt-8 border-y border-border bg-background/95 py-5">
+    <section aria-label="Trusted by" className="border-y border-border bg-background/95 px-6 py-8">
       <p className="text-center font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Trusted by</p>
       <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6">
         <div className="min-w-0 text-center">

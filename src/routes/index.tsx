@@ -91,7 +91,6 @@ function Index() {
             </div>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Check className="h-4 w-4 shrink-0 text-primary" />No obligation. Start with a conversation.</p>
           </div>
-          <div className="max-w-xl md:max-w-[48%]"><TrustedByStrip /></div>
           <div className="mt-10 max-w-xl animate-fade-up md:max-w-[48%]"><HeroTransform /></div>
         </div>
       </section>
@@ -141,6 +140,7 @@ function Index() {
       </section>
       <HowSection />
       <FaqSection faqs={withImportFaqs(data.faqs)} />
+      <TrustedByStrip />
       <ContactSection />
     </SiteShell>
   );
