@@ -8,6 +8,7 @@ import { ImportSteps } from "@/components/site/ImportSteps";
 import { withImportFaqs } from "@/lib/import-faqs";
 import { DemoPreview } from "@/components/site/DemoPreview";
 import { HeroTransform } from "@/components/site/HeroTransform";
+import { TrustedByStrip } from "@/components/site/TrustedByStrip";
 import { HowSection, FaqSection, ContactSection } from "@/components/site/sections";
 import homeDrawing from "@/assets/practice-home-drawing.jpg";
 import benefitsDrawing from "@/assets/benefits-drawing.jpg";
@@ -90,6 +91,7 @@ function Index() {
             </div>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Check className="h-4 w-4 shrink-0 text-primary" />No obligation. Start with a conversation.</p>
           </div>
+          <div className="max-w-xl md:max-w-[48%]"><TrustedByStrip /></div>
           <div className="mt-10 max-w-xl animate-fade-up md:max-w-[48%]"><HeroTransform /></div>
         </div>
       </section>

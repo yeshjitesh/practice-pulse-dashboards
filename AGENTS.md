@@ -15,6 +15,7 @@
 - Public marketing pages share SiteShell (header/footer), pageHead() and breadcrumb() from src/components/site/shared.tsx and reusable sections from sections.tsx — each section page is its own route so it gets its own SEO head and sitemap entry.
 - The SiteShell wrapper clips horizontal overflow with overflow-x-clip, never overflow-x-hidden — a hidden/auto overflow on that ancestor turns it into a scroll container and silently breaks position: sticky (e.g. the pinned contact column).
 - The homepage uses a concise overview and selected demos rather than repeating the full feature catalogue; detailed coverage stays on the dedicated pages to keep the enquiry journey focused.
+- Homepage customer proof lives in TrustedByStrip with project-owned CDN asset pointers; customer marks retain their original colours and never replace PracticeMD's favicon.
 - Admin dashboard sections live in src/components/admin/ and share one cached admin-data query; enquiry filtering, counts and CSV export are pure helpers in src/lib/admin-insights.ts — keeps the route thin and the rules testable.
 
 - Demo report imports use shared synthetic fixtures and a client-only one-second simulation; no file picker or upload endpoint is exposed — keeps marketing demos separate from real clinical data handling.
