@@ -2,12 +2,23 @@ import nexaIcon from "@/assets/nexa-icon.png";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useServerFn } from "@tanstack/react-start";
-import { X, Send, UserRound } from "lucide-react";
-import { getChatHistory, sendChatMessage } from "@/lib/chat.functions";
+import { X, Send, UserRound, ArrowRight } from "lucide-react";
+import { getChatHistory, sendChatMessage, startChat } from "@/lib/chat.functions";
+import { chatLeadSchema } from "@/lib/chat-gate";
 
 type Msg = { role: "user" | "assistant"; content: string };
 const KEY = "pmd-chat-token";
-const GREETING: Msg = { role: "assistant", content: "Hi, I'm **NEXA** from PracticeMD 👋 Ask me anything about practice dashboards — or say *\"talk to a person\"* and I'll get the team to contact you." };
+type Visitor = { firstName: string; practice: string };
+type LeadField = "name" | "practice" | "email";
+const FIELDS: { id: LeadField; label: string; type: string; autoComplete: string; placeholder: string; max: number }[] = [
+  { id: "name", label: "Full name", type: "text", autoComplete: "name", placeholder: "Sarah Jones", max: 100 },
+  { id: "practice", label: "Practice or PCN name", type: "text", autoComplete: "organization", placeholder: "Oakwood Medical Centre", max: 150 },
+  { id: "email", label: "Work or NHS email", type: "email", autoComplete: "email", placeholder: "you@practice.nhs.uk", max: 255 },
+];
+
+function greeting(v: Visitor): Msg {
+  return { role: "assistant", content: `Hi ${v.firstName}, good to meet you 👋 I'm **NEXA**. How can PracticeMD help${v.practice ? ` ${v.practice}` : ""} today? Ask me anything about practice dashboards — or say *"talk to a person"* and I'll get the team to contact you.` };
+}
 
 function getToken() {
   let t = localStorage.getItem(KEY);
@@ -21,18 +32,49 @@ export function ChatWidget() {
   const [loaded, setLoaded] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [visitor, setVisitor] = useState<Visitor | null>(null);
+  const [lead, setLead] = useState<Record<LeadField, string>>({ name: "", practice: "", email: "" });
+  const [errors, setErrors] = useState<Partial<Record<LeadField, string>>>({});
+  const [formError, setFormError] = useState("");
+  const [starting, setStarting] = useState(false);
   const history = useServerFn(getChatHistory);
   const send = useServerFn(sendChatMessage);
+  const start = useServerFn(startChat);
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (!open || loaded) return;
     history({ data: { token: getToken() } })
-      .then((r) => setMsgs(r.messages)).catch(() => {}).finally(() => setLoaded(true));
+      .then((r) => { setMsgs(r.messages); if (r.unlocked) setVisitor({ firstName: r.firstName, practice: r.practice }); })
+      .catch(() => {}).finally(() => setLoaded(true));
   }, [open, loaded, history]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, open]);
-  useEffect(() => { if (open && !busy) taRef.current?.focus(); }, [open, busy]);
+  useEffect(() => { if (open && !busy && visitor) taRef.current?.focus(); }, [open, busy, visitor]);
+
+  async function unlock() {
+    if (starting) return;
+    const parsed = chatLeadSchema.safeParse(lead);
+    if (!parsed.success) {
+      const next: Partial<Record<LeadField, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as LeadField;
+        if (!next[key]) next[key] = issue.message;
+      }
+      setErrors(next);
+      return;
+    }
+    setErrors({});
+    setFormError("");
+    setStarting(true);
+    try {
+      const r = await start({ data: { token: getToken(), ...parsed.data } });
+      if (r.ok) setVisitor({ firstName: r.firstName, practice: r.practice });
+      else setFormError("Sorry, we couldn't start the chat just now. Please try again or use the contact page.");
+    } catch {
+      setFormError("Sorry, we couldn't start the chat just now. Please try again or use the contact page.");
+    } finally { setStarting(false); }
+  }
 
   async function submit(text: string) {
     const t = text.trim();
@@ -43,13 +85,14 @@ export function ChatWidget() {
     window.__lovableEvents?.track?.("project.chat_message_sent", {});
     try {
       const r = await send({ data: { token: getToken(), message: t } });
+      if (r.locked) { setMsgs([]); setVisitor(null); return; }
       setMsgs((m) => [...m, { role: "assistant", content: r.reply }]);
     } catch {
       setMsgs((m) => [...m, { role: "assistant", content: "Sorry, something went wrong. Please try again or use the contact page." }]);
     } finally { setBusy(false); }
   }
 
-  const shown = [GREETING, ...msgs];
+  const shown = visitor ? [greeting(visitor), ...msgs] : [];
   return (
     <>
       {!open && (
@@ -74,6 +117,32 @@ export function ChatWidget() {
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-1 hover:bg-primary-foreground/10"><X className="h-5 w-5" /></button>
           </div>
+          {!loaded ? (
+            <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground" role="status">Loading…</div>
+          ) : !visitor ? (
+            <form noValidate onSubmit={(e) => { e.preventDefault(); void unlock(); }} className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-5">
+              <div>
+                <h2 className="font-display text-xl leading-tight text-foreground">Before we start</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Tell us who you are and NEXA will answer your questions about practice dashboards.</p>
+              </div>
+              {FIELDS.map((f) => (
+                <div key={f.id}>
+                  <label htmlFor={`chat-${f.id}`} className="mb-1 block text-sm font-medium text-foreground">{f.label}</label>
+                  <input id={`chat-${f.id}`} type={f.type} autoComplete={f.autoComplete} placeholder={f.placeholder} maxLength={f.max} required
+                    value={lead[f.id]} onChange={(e) => setLead((l) => ({ ...l, [f.id]: e.target.value }))}
+                    aria-invalid={errors[f.id] ? true : undefined} aria-describedby={errors[f.id] ? `chat-${f.id}-error` : undefined}
+                    className="min-h-11 w-full rounded-xl border border-input bg-card px-3 py-2 text-base outline-hidden focus-visible:ring-3 focus-visible:ring-ring aria-invalid:border-destructive sm:text-sm" />
+                  {errors[f.id] && <p id={`chat-${f.id}-error`} className="mt-1 text-xs text-destructive">{errors[f.id]}</p>}
+                </div>
+              ))}
+              {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
+              <button type="submit" disabled={starting}
+                className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60">
+                {starting ? "Starting…" : <>Start conversation <ArrowRight className="h-4 w-4" aria-hidden="true" /></>}
+              </button>
+              <p className="text-[11px] leading-relaxed text-muted-foreground">We save these details and your chat so the team can follow up. No spam. Please don't share patient information.</p>
+            </form>
+          ) : (<>
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {shown.map((m, i) => m.role === "user" ? (
               <div key={i} className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2 text-sm text-primary-foreground whitespace-pre-wrap">{m.content}</div>
@@ -103,6 +172,7 @@ export function ChatWidget() {
               className="mt-2 flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"><UserRound className="h-3 w-3" /> Talk to a real person</button>
             <p className="mt-1 text-[11px] text-muted-foreground">Please don't share patient information. Chats are saved so we can follow up.</p>
           </form>
+          </>)}
         </div>
       )}
     </>
