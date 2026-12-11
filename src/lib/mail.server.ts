@@ -224,35 +224,3 @@ export async function autoLinkEnquiry(sb: Sb, threadId: string, addresses: strin
   const match = (enquiries ?? []).find((e) => list.includes(e.email.trim().toLowerCase()));
   if (match) await sb.from("mail_threads").update({ enquiry_id: match.id }).eq("id", threadId);
 }
-
-/** Email a branded confirmation to the person behind an enquiry, once. The copy is filed under Sent (read) and linked to the enquiry, so a public form submission never adds to the Inbox or its unread count; a reply still threads there and moves it to the Inbox. Never throws. */
-export async function sendEnquiryConfirmation(enquiryId: string) {
-  try {
-    const sb = await db();
-    const { data: e } = await sb.from("contact_submissions").select("id, name, email, practice, message, interests, contact_preference, timeline").eq("id", enquiryId).maybeSingle();
-    if (!e) return;
-    const { data: already } = await sb.from("mail_threads").select("id").eq("enquiry_id", enquiryId).eq("has_sent", true).limit(1);
-    if (already?.length) return;
-    const { enquiryConfirmation } = await import("./email-brand");
-    const c = enquiryConfirmation(e);
-    const messageId = `<enquiry-${enquiryId}@${MAIL_DOMAIN}>`;
-    const sent = await resend<{ id: string }>("/emails", {
-      method: "POST", idempotencyKey: `enquiry-confirm-${enquiryId}`,
-      body: { from: `${MAIL_FROM_NAME} <${MAIL_FROM_ADDRESS}>`, to: [e.email], reply_to: MAIL_FROM_ADDRESS, subject: c.subject, html: c.html, text: c.text, headers: { "Message-ID": messageId } },
-    });
-    const { data: dup } = await sb.from("mail_messages").select("id").eq("provider_id", sent.id).maybeSingle();
-    if (dup) return;
-    const { data: t } = await sb.from("mail_threads").insert({
-      subject: c.subject, normalized_subject: normalizeSubject(c.subject), folder: "sent", unread: false, enquiry_id: enquiryId,
-    }).select("id").single();
-    if (!t) return;
-    const { data: msg } = await sb.from("mail_messages").insert({
-      thread_id: t.id, direction: "out", status: "sent", provider_id: sent.id, message_id_header: messageId,
-      from_address: MAIL_FROM_ADDRESS, from_name: MAIL_FROM_NAME, to_addresses: [e.email], subject: c.subject, html: c.html, text_body: c.text,
-    }).select("id").single();
-    if (msg) await sb.from("mail_events").insert({ message_id: msg.id, type: "sent" });
-    await refreshThread(sb, t.id);
-  } catch (error) {
-    console.error("Enquiry confirmation email failed", error);
-  }
-}

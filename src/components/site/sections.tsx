@@ -256,7 +256,7 @@ export function ContactSection({ as: Tag = "h2" }: { as?: H }) {
           {status === "done" ? (
             <div className="rounded-xl border border-border bg-card p-8 animate-fade-up">
               <h3 className="text-xl font-semibold text-primary">Thank you!</h3>
-              <p className="mt-2 text-muted-foreground">Your message has been received. We've emailed you a copy, and we'll be in touch within 1 working day.</p>
+              <p className="mt-2 text-muted-foreground">Your message has been received, and we'll be in touch within 1 working day.</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-8 rounded-lg border border-border bg-card p-5 md:p-8 [&_fieldset+fieldset]:border-t [&_fieldset+fieldset]:border-border [&_fieldset+fieldset]:pt-6">

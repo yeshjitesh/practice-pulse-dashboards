@@ -550,7 +550,7 @@ export const getEmailPreviews = createServerFn({ method: "GET" }).handler(async 
   const sig = b.signatureHtml((data?.signature ?? {}) as Record<string, string>);
   const sample = b.STARTER_TEMPLATES[0]!.html.replace("[name]", "Sam") + (sig ? `<p>--</p>${sig}` : "");
   return [
-    { name: "Contact confirmation (sent automatically)", html: b.enquiryConfirmation({ name: "Sam Patel", email: "sam@example.nhs.uk", practice: "Riverside Surgery", message: "We'd like a dashboard for our QOF searches.", interests: ["QOF tracking"], contact_preference: "Email" }).html },
+    { name: "Contact confirmation (send it yourself from Mail)", html: b.enquiryConfirmation({ name: "Sam Patel", email: "sam@example.nhs.uk", practice: "Riverside Surgery", message: "We'd like a dashboard for our QOF searches.", interests: ["QOF tracking"], contact_preference: "Email" }).html },
     { name: "Email from Mail (with your signature)", html: b.brandEmail(sample) },
   ];
 });

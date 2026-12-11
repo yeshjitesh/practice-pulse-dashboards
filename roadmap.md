@@ -32,3 +32,7 @@
 - [x] Confirm notify.clausecare.com email infrastructure is active
 - [x] Limit the homepage FAQ preview to five questions and link to the full FAQ page
 - [x] Verify the preview limit, FAQ link and full-page search on phone and desktop
+
+## Security: public submissions
+- [x] Contact form and chat hand-off no longer send automatic emails or add mailbox copies
+- [ ] Public AI chat without sign-in: waiting on owner decision (keep as is, or replace with non-AI help)

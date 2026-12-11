@@ -28,11 +28,10 @@
 - Send later uses Resend's own scheduled_at (max 30 days, cancel via /emails/{id}/cancel) instead of an app cron; a scheduled message has status "scheduled" and doesn't count as sent until the email.sent webhook arrives.
 - Mail threads link to contact enquiries via mail_threads.enquiry_id (auto-linked by matching email on send/receive); sending a linked email marks a "new" enquiry as replied.
 - All outgoing email HTML goes through brandEmail() in src/lib/email-brand.ts (logo PNG asset, inline styles, 600px card); sendMail wraps unbranded bodies at send time — one brand layout for every email.
-- Contact form saves via the submitEnquiry server function (not a browser insert) so the confirmation email can be sent; sendEnquiryConfirmation never throws and uses a Resend idempotency key per enquiry — the enquiry always saves and is confirmed once.
+- Public submissions (contact form, chat hand-off) save the enquiry only and never send email or write mail_* rows, because the address is unverified; the team replies by hand from Mail — stops the site being used to email strangers in the brand's name.
 - Legal-page contents links derive from the rendered policy sections in LegalPage, without rewriting policy text — navigation and headings remain aligned as policies change.
 - Shared marketing sections use the heading-level prop to distinguish full-page layouts from homepage previews — page-specific controls do not expand the curated homepage.
 - Admin sessions carry a fingerprint of the shared access code and gateOpen() compares it on every request — changing the code signs everyone out without a session store.
 - Mail attachments are downloaded only through /api/mail-attachment/$id, which re-checks the admin session and streams the file as a forced download; never hand out storage signed URLs or provider download links.
 - Outgoing attachment types come from the ATTACHMENT_TYPES allowlist in mail-utils and the content type is derived from the file extension — the browser's claimed type is never stored.
 - Any HTML placed into the composer editor is passed through DOMPurify first (drafts are shared between admins).
-- Public form submissions never create Inbox or unread mail; the enquiry confirmation copy is filed under Sent — only real incoming email reaches the Inbox.

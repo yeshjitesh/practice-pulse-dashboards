@@ -12,7 +12,7 @@ const enquirySchema = z.object({
   interests: z.array(z.string().trim().max(100)).max(20).optional(),
 });
 
-/** Save a contact-form enquiry, then email the person a branded confirmation. The enquiry is saved even if the email fails. */
+/** Save a contact-form enquiry. Nothing is emailed automatically: the address is unverified, so the team replies by hand from Mail. */
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((d: z.input<typeof enquirySchema>) => enquirySchema.parse(d))
   .handler(async ({ data }) => {
@@ -28,7 +28,5 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       console.error("Saving enquiry failed", error);
       return { ok: false as const };
     }
-    const { sendEnquiryConfirmation } = await import("./mail.server");
-    await sendEnquiryConfirmation(row.id);
     return { ok: true as const };
   });
