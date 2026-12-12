@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chatLeadSchema, firstName, isChatUnlocked, promptSafe } from "./chat-gate";
+import { chatLeadSchema, firstName, isChatUnlocked } from "./chat-gate";
 
 describe("chat contact-details gate", () => {
   it("needs a name, a practice and a valid email before chat unlocks", () => {
@@ -18,9 +18,7 @@ describe("chat contact-details gate", () => {
     expect(isChatUnlocked({ contact_submission_id: "a" }, { id: "a" })).toBe(true);
   });
 
-  it("greets by first name and flattens visitor text used in instructions", () => {
+  it("greets by first name", () => {
     expect(firstName("  Sarah  Jones ")).toBe("Sarah");
-    expect(promptSafe("Oak\nwood `<b>` {x}")).toBe("Oak wood b x");
-    expect(promptSafe("a".repeat(200)).length).toBe(80);
   });
 });

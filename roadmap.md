@@ -35,4 +35,9 @@
 
 ## Security: public submissions
 - [x] Contact form and chat hand-off no longer send automatic emails or add mailbox copies
-- [ ] Public AI chat without sign-in: waiting on owner decision (keep as is, or replace with non-AI help)
+- [ ] Public AI chat without verified identity: waiting on owner approval for email verification/sign-in or non-AI help
+
+## Selected chat security findings
+- [x] Remove visitor-controlled lead details from model instructions
+- [x] Verify instruction regression tests and the existing chat gate
+- [ ] Paid chat access: awaiting approval to change the existing contact-details-only gate

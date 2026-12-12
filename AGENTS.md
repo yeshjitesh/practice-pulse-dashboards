@@ -36,3 +36,4 @@
 - Outgoing attachment types come from the ATTACHMENT_TYPES allowlist in mail-utils and the content type is derived from the file extension — the browser's claimed type is never stored.
 - Any HTML placed into the composer editor is passed through DOMPurify first (drafts are shared between admins).
 - The chat assistant only answers conversations tied to a saved enquiry (startChat creates it; isChatUnlocked in src/lib/chat-gate.ts is checked inside sendChatMessage before any AI call), and a later request for contact updates that enquiry instead of adding one — every AI reply maps to a named lead and the widget form is never the only gate.
+- Model instructions come only from chat-instructions.ts and a fixed server-owned contact flag; visitor names and practice details stay out of model instructions — prevents lead fields from overriding business guidance.

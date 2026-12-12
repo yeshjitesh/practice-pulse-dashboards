@@ -20,7 +20,3 @@ export function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? "";
 }
 
-/** Visitor-typed text placed in the assistant's instructions: single line, no markup, capped. */
-export function promptSafe(value: string, max = 80): string {
-  return value.replace(/[\r\n\t`<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
-}
